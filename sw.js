@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION whenever files change so the tablet picks up the update. */
-const VERSION = 'oz-v6';
+const VERSION = 'oz-v7';
 const FILES = [
   './', 'index.html', 'manifest.json', 'css/style.css',
   'js/data.js', 'js/store.js', 'js/audio.js', 'js/avatar.js', 'js/ui.js',
