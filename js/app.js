@@ -42,7 +42,7 @@ OZ.app = (function () {
     av.addEventListener('click', () => { OZ.ui.bounce(av.firstChild, 'jump'); OZ.audio.sfx.pop(); });
     const goal = nextGoal();
     const goalCard = el('button', { class: 'card goal', style: { width: '100%', textAlign: 'right' }, onclick: () => { OZ.audio.sfx.tap(); wardrobe(); } }, [
-      el('div', { class: 'item-emo' }, '👕'),
+      goal ? el('div', { class: 'item-prev', html: OZ.avatar.itemPreview(goal) }) : el('div', { class: 'item-emo' }, '🏆'),
       el('div', { style: { flex: 1, display: 'grid', gap: '8px' } }, [
         el('div', { style: { fontSize: '24px', fontWeight: '700' } }, goal ? 'הפרס הבא: ' + goal.he : 'יש לך את כל הפריטים! 🏆'),
         goal ? el('div', { class: 'bar' }, el('i', { style: { width: Math.min(100, (st.coins / goal.cost) * 100) + '%' } })) : null,

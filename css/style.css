@@ -394,3 +394,7 @@ h1, h2, h3 { margin: 0 0 10px; }
 /* back button with a text label */
 .icon-btn.back-btn { width: auto; padding: 0 18px 0 16px; display: flex; gap: 8px; font-size: 24px; }
 .icon-btn.back-btn span { font-size: 24px; font-weight: 700; color: var(--ink); }
+
+/* next-prize picture on the home screen: the actual item, not a fixed icon */
+.goal .item-prev { width: 76px; height: 76px; border-radius: 20px; background: linear-gradient(180deg, #FFF3C4, #FFE08A); display: grid; place-items: center; flex-shrink: 0; }
+.goal .item-prev svg { width: 68px; height: 68px; }
