@@ -390,3 +390,7 @@ h1, h2, h3 { margin: 0 0 10px; }
   #topbar { min-height: 64px; padding: 6px 14px; }
   .icon-btn { width: 52px; height: 52px; }
 }
+
+/* back button with a text label */
+.icon-btn.back-btn { width: auto; padding: 0 18px 0 16px; display: flex; gap: 8px; font-size: 24px; }
+.icon-btn.back-btn span { font-size: 24px; font-weight: 700; color: var(--ink); }

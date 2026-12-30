@@ -48,7 +48,7 @@ OZ.ui = (function () {
     const bar = $('#topbar');
     bar.innerHTML = '';
     if (opts && opts.back) {
-      bar.appendChild(el('button', { class: 'icon-btn', 'aria-label': 'חזרה', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.stop(); opts.back(); } }, '➡️'));
+      bar.appendChild(el('button', { class: 'icon-btn back-btn', 'aria-label': 'אחורה', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.stop(); opts.back(); } }, ['➡️', el('span', {}, 'אחורה')]));
     }
     bar.appendChild(el('div', { class: 'chip', html: OZ.avatar.svg(s.equipped, 'mini-av') + '<span>' + esc(OZ.data.NAME.he) + '</span>' }));
     bar.appendChild(el('div', { class: 'spacer' }));
