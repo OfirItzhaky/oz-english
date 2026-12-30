@@ -50,7 +50,7 @@ OZ.ui = (function () {
     if (opts && opts.back) {
       bar.appendChild(el('button', { class: 'icon-btn', 'aria-label': 'חזרה', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.stop(); opts.back(); } }, '➡️'));
     }
-    bar.appendChild(el('div', { class: 'chip', html: OZ.avatar.svg(s.equipped, 'mini-av') + '<span>' + esc(s.name || '') + '</span>' }));
+    bar.appendChild(el('div', { class: 'chip', html: OZ.avatar.svg(s.equipped, 'mini-av') + '<span>' + esc(OZ.data.NAME.he) + '</span>' }));
     bar.appendChild(el('div', { class: 'spacer' }));
     bar.appendChild(el('div', { class: 'chip coins', id: 'coin-chip' }, [coinIcon(), el('span', { id: 'coin-n' }, s.coins)]));
     bar.appendChild(el('button', { class: 'icon-btn', 'aria-label': 'הגדרות', onclick: () => OZ.app.settings() }, '⚙️'));
@@ -98,10 +98,13 @@ OZ.ui = (function () {
   // Praise in Hebrew, with more English as he plays more.
   function praise() {
     const p = pick(OZ.data.PRAISE);
-    const name = OZ.store.s.name;
-    if (Math.random() < OZ.store.englishRatio()) return { text: p[1], parts: [[p[1], 'en', 0.95]] };
-    const base = name ? p[0].replace('!', '') + ' ' + name + '!' : p[0];
-    return { text: base, parts: [[base, 'he']] };
+    const N = OZ.data.NAME;
+    if (Math.random() < OZ.store.englishRatio()) {
+      const en = p[1].replace(/!$/, ', ' + N.en + '!');
+      return { text: en, parts: [[en, 'en', 0.95]] };
+    }
+    const he = p[0].replace('!', '') + ' ' + N.he + '!';
+    return { text: he, parts: [[he, 'he']] };
   }
   function tryAgain() {
     const p = pick(OZ.data.TRY_AGAIN);

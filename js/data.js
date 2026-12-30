@@ -132,5 +132,8 @@ OZ.data = (function () {
     ['בוא נקשיב שוב', "Let's listen again"], ['כמעט! עוד פעם', 'Almost! One more time'],
   ];
 
-  return { TEST, LETTERS, CONFUSE, ABC, RAINBOW, ITEMS, PRAISE, TRY_AGAIN };
+  // The player's name: English "Oz" in English sentences, Hebrew "עוז" in Hebrew ones.
+  const NAME = { en: 'Oz', he: 'עוז' };
+
+  return { TEST, LETTERS, CONFUSE, ABC, RAINBOW, ITEMS, PRAISE, TRY_AGAIN, NAME };
 })();

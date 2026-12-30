@@ -1,4 +1,4 @@
-/* Screens: welcome, home, test path, letter hub, wardrobe, settings. */
+/* Screens: home, test path, letter hub, wardrobe, settings. */
 OZ.app = (function () {
   const { el, letterVars } = OZ.ui;
   const D = OZ.data;
@@ -30,33 +30,6 @@ OZ.app = (function () {
     w.appendChild(hills);
   }
 
-  /* ---------- welcome (first launch only) ---------- */
-  function welcome() {
-    OZ.ui.$('#topbar').innerHTML = '';
-    const s = screen();
-    s.innerHTML = '';
-    const input = el('input', { type: 'text', placeholder: 'השם שלי', maxlength: 16 });
-    const go = el('button', { class: 'block-btn green' }, 'יאללה! 🚀');
-    go.addEventListener('click', () => {
-      const name = input.value.trim();
-      if (!name) { input.focus(); OZ.ui.bounce(input, 'wiggle'); return; }
-      OZ.audio.unlock();
-      S().name = name;
-      OZ.store.save();
-      OZ.audio.say([['שלום ' + name + '!', 'he'], ['Hello!', 'en', 0.9]]);
-      home();
-    });
-    s.appendChild(el('div', { class: 'welcome' }, [
-      el('div', { class: 'hero', html: OZ.avatar.svg({}, 'big-av') }),
-      el('div', { class: 'title' }, [el('span', { class: 'en' }, 'Hello!'), ' 👋']),
-      el('div', { class: 'card', style: { width: '100%', display: 'grid', gap: '16px' } }, [
-        el('div', { style: { fontSize: '30px', fontWeight: '600' } }, 'מה השם שלך?'),
-        input,
-        go,
-      ]),
-    ]));
-  }
-
   /* ---------- home ---------- */
   function nextGoal() {
     const s = S();
@@ -77,7 +50,7 @@ OZ.app = (function () {
       goal ? el('div', { class: 'earned', style: { fontSize: '24px' } }, [Math.min(st.coins, goal.cost) + '/' + goal.cost, OZ.ui.coinIcon()]) : null,
     ]);
     s.appendChild(el('div', { class: 'home' }, [
-      el('div', { class: 'hero' }, [av, el('div', { class: 'bubble' }, 'שלום ' + st.name + '! 👋 מה נלמד היום?')]),
+      el('div', { class: 'hero' }, [av, el('div', { class: 'bubble' }, 'שלום ' + D.NAME.he + '! 👋 מה נלמד היום?')]),
       el('div', { class: 'big-cards' }, [
         el('button', { class: 'big-card test', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.say([['מבחן באנגלית', 'he']]); testPath(); } }, [
           el('div', { class: 'emo' }, '🎯'),
@@ -218,8 +191,6 @@ OZ.app = (function () {
       t.addEventListener('click', () => { set[key] = !set[key]; t.classList.toggle('on', set[key]); OZ.store.save(); });
       return t;
     };
-    const name = el('input', { type: 'text', value: st.name, maxlength: 16 });
-    name.addEventListener('change', () => { if (name.value.trim()) { st.name = name.value.trim(); OZ.store.save(); } });
     const vol = el('input', { type: 'range', min: 0, max: 1, step: 0.1, value: set.volume });
     vol.addEventListener('change', () => { set.volume = parseFloat(vol.value); OZ.store.save(); OZ.audio.sfx.ding(); });
     const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
@@ -234,14 +205,13 @@ OZ.app = (function () {
     });
     const m = OZ.ui.modal([
       el('h2', {}, '⚙️ הגדרות'),
-      el('div', { class: 'setting' }, ['שם', name]),
       el('div', { class: 'setting' }, ['🔊 עוצמה', vol]),
       el('div', { class: 'setting' }, ['🤫 חגיגות שקטות', toggle('quiet')]),
       el('div', { class: 'setting' }, ['🎤 כפתור "תגיד את זה"', toggle('mic')]),
       el('div', { class: 'setting' }, ['💡 רמזים בעברית', toggle('hebHints')]),
       el('div', { class: 'setting' }, [
         'בדיקת קול',
-        el('button', { class: 'block-btn', style: { fontSize: '20px', minHeight: '54px' }, onclick: () => OZ.audio.say([['שלום ' + st.name, 'he'], ['Hello! This is the letter A', 'en']]) }, '🔊 נסה'),
+        el('button', { class: 'block-btn', style: { fontSize: '20px', minHeight: '54px' }, onclick: () => OZ.audio.say([['שלום ' + D.NAME.he, 'he'], ['Hello ' + D.NAME.en + '! This is the letter A', 'en']]) }, '🔊 נסה'),
       ]),
       voices.length && !hasHe ? el('p', { class: 'sub' }, 'אין קול עברי במכשיר. אפשר להוסיף: הגדרות ← נגישות ← המרת טקסט לדיבור ← Google ← עברית') : null,
       el('div', { style: { marginTop: '16px', display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' } }, [
@@ -258,8 +228,7 @@ OZ.app = (function () {
     }
     // The first tap anywhere wakes up audio (browsers require a gesture).
     document.addEventListener('pointerdown', () => OZ.audio.unlock(), { once: true });
-    if (!S().name) welcome();
-    else home();
+    home();
   }
 
   return { init, home, settings, testPath, hub, wardrobe };
