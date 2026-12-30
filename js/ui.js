@@ -47,13 +47,14 @@ OZ.ui = (function () {
     const s = OZ.store.s;
     const bar = $('#topbar');
     bar.innerHTML = '';
-    if (opts && opts.back) {
-      bar.appendChild(el('button', { class: 'icon-btn back-btn', 'aria-label': 'אחורה', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.stop(); opts.back(); } }, ['➡️', el('span', {}, 'אחורה')]));
-    }
     bar.appendChild(el('div', { class: 'chip', html: OZ.avatar.svg(s.equipped, 'mini-av') + '<span>' + esc(OZ.data.NAME.he) + '</span>' }));
     bar.appendChild(el('div', { class: 'spacer' }));
     bar.appendChild(el('div', { class: 'chip coins', id: 'coin-chip' }, [coinIcon(), el('span', { id: 'coin-n' }, s.coins)]));
     bar.appendChild(el('button', { class: 'icon-btn', 'aria-label': 'הגדרות', onclick: () => OZ.app.settings() }, '⚙️'));
+    // Back sits at the far left, pointing left (the page is right-to-left, so the last item is leftmost).
+    if (opts && opts.back) {
+      bar.appendChild(el('button', { class: 'icon-btn back-btn', 'aria-label': 'אחורה', onclick: () => { OZ.audio.sfx.tap(); OZ.audio.stop(); opts.back(); } }, [el('span', {}, 'אחורה'), '⬅️']));
+    }
   }
   function refreshCoins() { const n = $('#coin-n'); if (n) n.textContent = OZ.store.s.coins; }
   function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }

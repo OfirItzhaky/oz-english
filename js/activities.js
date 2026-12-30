@@ -201,7 +201,7 @@ OZ.act = (function () {
       const row = el('div', { class: 'row' });
       const mic = OZ.ui.micButton(word.w);
       if (mic) row.appendChild(mic);
-      const next = el('button', { class: 'block-btn green' }, 'הבא ⬅️');
+      const next = el('button', { class: 'block-btn green' }, '➡️ הבא');
       row.appendChild(next);
       hint.remove(); box.replaceWith(row);
       await waitClick(next);
@@ -288,7 +288,7 @@ OZ.act = (function () {
       if (res.misses === 0) { firstTry++; OZ.store.record(it.letter, true); OZ.ui.giveCoins(1, box); }
       revealWord(reveal, it.word, it.letter);
       OZ.audio.say([[L_(it.letter).sound, 'en', 0.7], [it.word.w, 'en', 0.75], ['בהתחלה', 'he']]);
-      const next = el('button', { class: 'block-btn green' }, 'הבא ⬅️');
+      const next = el('button', { class: 'block-btn green' }, '➡️ הבא');
       box.replaceWith(next);
       await waitClick(next);
     }
@@ -445,7 +445,7 @@ OZ.act = (function () {
       msg.textContent = '🌟 ' + p.text;
       OZ.audio.say(p.parts.concat(st.mode === 'write' ? [[d.u, 'en', 0.85], [st.word.w, 'en', 0.75]] : []));
       doneB.remove(); clearB.remove();
-      const next = el('button', { class: 'block-btn green' }, 'הבא ⬅️');
+      const next = el('button', { class: 'block-btn green' }, '➡️ הבא');
       row.appendChild(next);
       await waitClick(next);
     }
